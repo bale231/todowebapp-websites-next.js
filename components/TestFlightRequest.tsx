@@ -1,6 +1,7 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import emailjs from "@emailjs/browser";
 import { X, Send, CheckCircle, AlertCircle, Loader2 } from "lucide-react";
 import { AppleIcon } from "@/components/PlatformIcons";
@@ -23,6 +24,24 @@ export default function TestFlightRequest({
   const [status, setStatus] = useState<Status>("idle");
   const [name, setName] = useState("");
   const [appleId, setAppleId] = useState("");
+  const [mounted, setMounted] = useState(false);
+
+  // Il modal va nel body: dentro il hero c'è un antenato con transform (animazione)
+  // che rende "fixed" relativo a lui invece che alla finestra, soprattutto su Safari.
+  useEffect(() => setMounted(true), []);
+
+  // Blocca lo scroll della pagina dietro al modal
+  useEffect(() => {
+    if (!open) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = prev;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
 
   const close = () => {
     setOpen(false);
@@ -59,14 +78,14 @@ export default function TestFlightRequest({
         {label}
       </button>
 
-      {open && (
+      {open && mounted && createPortal(
         <div
           className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
           onClick={(e) => {
             if (e.target === e.currentTarget) close();
           }}
         >
-          <div className="glass-strong rounded-3xl p-8 max-w-md w-full relative max-h-[90vh] overflow-y-auto">
+          <div className="glass-strong rounded-3xl p-8 max-w-md w-full relative max-h-[90dvh] overflow-y-auto overscroll-contain">
             <button
               onClick={close}
               className="absolute top-4 right-4 w-8 h-8 rounded-full glass flex items-center justify-center text-slate-400 hover:text-white transition-colors"
@@ -119,7 +138,7 @@ export default function TestFlightRequest({
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="Il tuo nome"
-                    className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder:text-slate-600 text-sm focus:outline-none focus:border-blue-400/50"
+                    className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder:text-slate-600 text-base focus:outline-none focus:border-blue-400/50"
                   />
                 </div>
                 <div>
@@ -134,7 +153,7 @@ export default function TestFlightRequest({
                     value={appleId}
                     onChange={(e) => setAppleId(e.target.value)}
                     placeholder="nome@icloud.com"
-                    className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder:text-slate-600 text-sm focus:outline-none focus:border-blue-400/50"
+                    className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder:text-slate-600 text-base focus:outline-none focus:border-blue-400/50"
                   />
                   <p className="text-slate-500 text-xs mt-1.5">
                     Deve essere la stessa email con cui sei collegato all&apos;App Store sul tuo iPhone.
@@ -159,7 +178,8 @@ export default function TestFlightRequest({
               </form>
             )}
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </>
   );
