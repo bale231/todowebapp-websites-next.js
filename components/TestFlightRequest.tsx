@@ -80,12 +80,22 @@ export default function TestFlightRequest({
 
       {open && mounted && createPortal(
         <div
-          className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
+          className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-slate-950/35"
+          style={{ backdropFilter: "blur(18px) saturate(1.2)", WebkitBackdropFilter: "blur(18px) saturate(1.2)" }}
           onClick={(e) => {
             if (e.target === e.currentTarget) close();
           }}
         >
-          <div className="glass-strong rounded-3xl p-8 max-w-md w-full relative max-h-[90dvh] overflow-y-auto overscroll-contain">
+          <div
+            className="rounded-3xl p-8 max-w-md w-full relative max-h-[90dvh] overflow-y-auto overscroll-contain border border-white/20 shadow-2xl shadow-black/50"
+            style={{
+              background:
+                "linear-gradient(145deg, rgba(59,130,246,0.22) 0%, rgba(30,27,75,0.78) 45%, rgba(88,28,135,0.45) 100%)",
+              backdropFilter: "blur(30px) saturate(1.4)",
+              WebkitBackdropFilter: "blur(30px) saturate(1.4)",
+              boxShadow: "inset 0 1px 0 rgba(255,255,255,0.25), 0 24px 80px rgba(0,0,0,0.5)",
+            }}
+          >
             <button
               onClick={close}
               className="absolute top-4 right-4 w-8 h-8 rounded-full glass flex items-center justify-center text-slate-400 hover:text-white transition-colors"
