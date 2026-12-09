@@ -99,22 +99,13 @@ export default function ContactsPage() {
               <h3 className="text-white font-semibold mb-3">Repository</h3>
               <div className="flex flex-col gap-2">
                 <a
-                  href="https://github.com/bale231/todowebapp-frontend-reactts"
+                  href="https://github.com/bale231/taskly"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center gap-2 text-sm text-slate-400 hover:text-blue-300 transition-colors"
                 >
                   <Github className="w-3.5 h-3.5" />
-                  Frontend (React + TS)
-                </a>
-                <a
-                  href="https://github.com/bale231/todowebappbackend-django"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-2 text-sm text-slate-400 hover:text-blue-300 transition-colors"
-                >
-                  <Github className="w-3.5 h-3.5" />
-                  Backend (Django REST)
+                  App (Expo + TypeScript)
                 </a>
               </div>
             </div>

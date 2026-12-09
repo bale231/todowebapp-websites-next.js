@@ -8,26 +8,25 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://todowebapp.vercel.a
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "ToDoWebApp — Gestisci i tuoi Task",
-    template: "%s | ToDoWebApp",
+    default: "Taskly — Liste e todo, belle da usare",
+    template: "%s | Taskly",
   },
   description:
-    "ToDoWebApp è un'app moderna e collaborativa per la gestione dei task. Organizza il tuo lavoro, collabora con gli amici e rimani produttivo. Open source, gratuita e installabile come PWA.",
+    "Taskly è l'app per gestire liste e todo con interfaccia Liquid Glass su iPhone, assistente AI, liste condivise con gli amici e sincronizzazione anche offline. In test su TestFlight, Android in arrivo.",
   keywords: [
     "todo app",
     "gestione task",
     "produttività",
     "collaborativo",
-    "web app",
-    "react",
-    "django",
-    "pwa",
+    "ios",
+    "liquid glass",
+    "assistente ai",
     "open source",
     "task manager",
     "organizzazione",
     "lista attività",
     "lavoro di squadra",
-    "app gratis",
+    "testflight",
   ],
   authors: [{ name: "bale231", url: "https://github.com/bale231" }],
   creator: "bale231",
@@ -47,25 +46,25 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   openGraph: {
-    title: "ToDoWebApp — Gestisci i tuoi Task",
+    title: "Taskly — Liste e todo, belle da usare",
     description:
-      "Organizza il tuo lavoro, collabora con gli amici e rimani produttivo con ToDoWebApp. Open source, gratuita, installabile come PWA.",
+      "Liste e todo con Liquid Glass, assistente AI e liste condivise. Richiedi l'accesso al test su iPhone: Android in arrivo.",
     type: "website",
     url: siteUrl,
-    siteName: "ToDoWebApp",
+    siteName: "Taskly",
     locale: "it_IT",
     images: [
       {
         url: "/logo-dark.png",
-        alt: "ToDoWebApp — Gestisci i tuoi Task",
+        alt: "Taskly — Liste e todo, belle da usare",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "ToDoWebApp — Gestisci i tuoi Task",
+    title: "Taskly — Liste e todo, belle da usare",
     description:
-      "Organizza il tuo lavoro, collabora con gli amici e rimani produttivo con ToDoWebApp.",
+      "Liste e todo con Liquid Glass, assistente AI e liste condivise.",
     images: ["/logo-dark.png"],
     creator: "@bale231",
   },
@@ -73,13 +72,13 @@ export const metadata: Metadata = {
 
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "WebApplication",
-  name: "ToDoWebApp",
+  "@type": "MobileApplication",
+  name: "Taskly",
   url: siteUrl,
   description:
-    "App moderna e collaborativa per la gestione dei task. Open source, gratuita, installabile come PWA.",
+    "App per liste e todo con assistente AI, liste condivise e sincronizzazione offline.",
   applicationCategory: "ProductivityApplication",
-  operatingSystem: "Web, iOS, Android",
+  operatingSystem: "iOS",
   inLanguage: "it",
   offers: {
     "@type": "Offer",
@@ -92,12 +91,11 @@ const jsonLd = {
     url: "https://github.com/bale231",
   },
   featureList: [
-    "Gestione task con priorità",
-    "Collaborazione in tempo reale",
-    "Richieste di amicizia",
-    "Supporto offline (PWA)",
-    "Notifiche push",
-    "Autenticazione JWT",
+    "Liste colorate e categorie",
+    "Assistente AI",
+    "Liste condivise con gli amici",
+    "Funziona offline con sincronizzazione",
+    "Scorciatoie Siri",
   ],
 };
 

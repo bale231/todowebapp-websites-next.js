@@ -23,8 +23,8 @@ export default function Navbar() {
         <Link href="/" className="flex items-center group">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/logo-dark.png"
-            alt="ToDoWebApp"
+            src="/logo-taskly.png"
+            alt="Taskly"
             className="h-8 w-auto opacity-90 group-hover:opacity-100 transition-opacity"
           />
         </Link>
@@ -49,7 +49,7 @@ export default function Navbar() {
         {/* CTA */}
         <div className="hidden md:block">
           <a
-            href="https://github.com/bale231/todowebapp-frontend-reactts"
+            href="https://github.com/bale231/taskly"
             target="_blank"
             rel="noopener noreferrer"
             className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold transition-all duration-200 hover:shadow-lg hover:shadow-blue-500/25"
@@ -86,7 +86,7 @@ export default function Navbar() {
             </Link>
           ))}
           <a
-            href="https://github.com/bale231/todowebapp-frontend-reactts"
+            href="https://github.com/bale231/taskly"
             target="_blank"
             rel="noopener noreferrer"
             className="mt-2 px-4 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold text-center transition-all"
