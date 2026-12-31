@@ -47,7 +47,7 @@ const sections = [
     title: "4. Condivisione delle Informazioni",
     content: `Non vendiamo, scambiamo o affittiamo le tue informazioni personali a terze parti. Potremmo condividere le tue informazioni solo nelle seguenti circostanze limitate:`,
     items: [
-      "Fornitori di servizi: terze parti che ci assistono nell'operare il Servizio (es. Firebase per autenticazione e storage, Google Gemini per l'assistente AI, provider di hosting), vincolati da accordi di riservatezza.",
+      "Fornitori di servizi: terze parti che ci assistono nell'operare il Servizio (es. PythonAnywhere per l'hosting, Brevo per le email, Firebase per le notifiche push, Google Gemini per l'assistente AI), vincolati da accordi di riservatezza.",
       "Obblighi legali: quando richiesto dalla legge, da normative o da un valido procedimento legale (es. citazione in giudizio o ordine del tribunale).",
       "Sicurezza: per proteggere i diritti, la proprietà o la sicurezza di Taskly, dei nostri utenti o del pubblico.",
       "Trasferimenti aziendali: in caso di fusione, acquisizione o vendita di asset, le tue informazioni potrebbero essere trasferite come parte di tale transazione.",
@@ -55,8 +55,13 @@ const sections = [
   },
   {
     id: "firebase",
-    title: "5. Firebase e Servizi di Terze Parti",
-    content: `Taskly utilizza Google Firebase per l'autenticazione degli utenti e l'archiviazione dei file. Firebase potrebbe raccogliere determinati dati tecnici come descritto nell'Informativa sulla Privacy di Google. Ti consigliamo di consultare l'Informativa di Google all'indirizzo https://policies.google.com/privacy. Utilizziamo inoltre EmailJS per elaborare le richieste inviate tramite il modulo di contatto. I messaggi inviati attraverso tale modulo vengono gestiti secondo le pratiche sulla privacy di EmailJS.`,
+    title: "5. Server e Servizi di Terze Parti",
+    content: `Account, password, liste, to-do e foto profilo sono gestiti dal server di Taskly, ospitato su PythonAnywhere. Accanto al server utilizziamo questi servizi esterni (per l'assistente AI vedi la sezione 6):`,
+    items: [
+      "Brevo: invia le email di verifica dell'account e di reimpostazione della password, e riceve quindi il tuo indirizzo email e il contenuto del messaggio.",
+      "Google Firebase Cloud Messaging: consegna le notifiche push se le attivi nella versione web. Riceve un identificativo del tuo browser e il testo della notifica. L'app per iPhone al momento non invia notifiche push. Informativa di Google: https://policies.google.com/privacy.",
+      "EmailJS: elabora i messaggi inviati tramite il modulo di contatto del sito, secondo le proprie pratiche sulla privacy.",
+    ],
   },
   {
     id: "assistente-ai",
