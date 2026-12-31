@@ -7,7 +7,7 @@ import { AppleIcon, AndroidIcon } from "@/components/PlatformIcons";
 
 type Screen = { label: string; image?: string; video?: string };
 
-const shot = (label: string, name: string): Screen => ({ label, image: `/screenshots/ios-${name}.png` });
+const shot = (label: string, name: string): Screen => ({ label, image: `/screenshots/ios-${name}.jpg` });
 const clip = (label: string, name: string): Screen => ({ label, video: `/clips/${name}.mp4`, image: `/clips/${name}.jpg` });
 
 /** Un'unica fila: schermate e animazioni alternate. */
