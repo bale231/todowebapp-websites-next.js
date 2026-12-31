@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import emailjs from "@emailjs/browser";
 import { X, Send, CheckCircle, AlertCircle, Loader2 } from "lucide-react";
@@ -26,6 +26,66 @@ export default function TestFlightRequest({
   const [appleId, setAppleId] = useState("");
   const [mounted, setMounted] = useState(false);
 
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const cardRef = useRef<HTMLDivElement>(null);
+  const shadeRef = useRef<HTMLDivElement>(null);
+  const closing = useRef(false);
+
+  // La card cresce dal pulsante premuto e alla chiusura ci rientra.
+  const fromTrigger = () => {
+    const button = triggerRef.current?.getBoundingClientRect();
+    const card = cardRef.current;
+    if (!button || !card) return "scale(0.9)";
+    const x = button.left + button.width / 2 - window.innerWidth / 2;
+    const y = button.top + button.height / 2 - window.innerHeight / 2;
+    const sx = Math.max(0.2, button.width / card.offsetWidth);
+    const sy = Math.max(0.1, button.height / card.offsetHeight);
+    return `translate(${x}px, ${y}px) scale(${sx}, ${sy})`;
+  };
+  const duration = (ms: number) => (window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : ms);
+
+  useLayoutEffect(() => {
+    if (!open) return;
+    closing.current = false;
+    cardRef.current?.animate(
+      [
+        { transform: fromTrigger(), opacity: 0 },
+        { opacity: 1, offset: 0.35 },
+        { transform: "none", opacity: 1 },
+      ],
+      { duration: duration(500), easing: "cubic-bezier(0.34, 1.3, 0.5, 1)" }
+    );
+    shadeRef.current?.animate([{ opacity: 0 }, { opacity: 1 }], { duration: duration(380), easing: "ease-out" });
+  }, [open]);
+
+  const close = useCallback(() => {
+    if (closing.current) return;
+    closing.current = true;
+    const done = () => {
+      setOpen(false);
+      if (status === "success") {
+        setStatus("idle");
+        setName("");
+        setAppleId("");
+      }
+    };
+    const options: KeyframeAnimationOptions = {
+      duration: duration(260),
+      easing: "cubic-bezier(0.4, 0, 1, 1)",
+      fill: "forwards",
+    };
+    shadeRef.current?.animate([{ opacity: 1 }, { opacity: 0 }], options);
+    const move = cardRef.current?.animate(
+      [
+        { transform: "none", opacity: 1 },
+        { transform: fromTrigger(), opacity: 0 },
+      ],
+      options
+    );
+    if (move) move.onfinish = done;
+    else done();
+  }, [status]);
+
   // Il modal va nel body: dentro il hero c'è un antenato con transform (animazione)
   // che rende "fixed" relativo a lui invece che alla finestra, soprattutto su Safari.
   useEffect(() => setMounted(true), []);
@@ -35,22 +95,13 @@ export default function TestFlightRequest({
     if (!open) return;
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && close();
     window.addEventListener("keydown", onKey);
     return () => {
       document.body.style.overflow = prev;
       window.removeEventListener("keydown", onKey);
     };
-  }, [open]);
-
-  const close = () => {
-    setOpen(false);
-    if (status === "success") {
-      setStatus("idle");
-      setName("");
-      setAppleId("");
-    }
-  };
+  }, [open, close]);
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -67,6 +118,7 @@ export default function TestFlightRequest({
   return (
     <>
       <button
+        ref={triggerRef}
         type="button"
         onClick={() => setOpen(true)}
         className={
@@ -79,14 +131,17 @@ export default function TestFlightRequest({
       </button>
 
       {open && mounted && createPortal(
-        <div
-          className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-slate-950/35"
-          style={{ backdropFilter: "blur(18px) saturate(1.2)", WebkitBackdropFilter: "blur(18px) saturate(1.2)" }}
-          onClick={(e) => {
-            if (e.target === e.currentTarget) close();
-          }}
-        >
+        <div className="fixed inset-0 z-[60] flex items-center justify-center p-4">
           <div
+            ref={shadeRef}
+            className="absolute inset-0 bg-slate-950/35"
+            style={{ backdropFilter: "blur(18px) saturate(1.2)", WebkitBackdropFilter: "blur(18px) saturate(1.2)" }}
+            onClick={close}
+          />
+          <div
+            ref={cardRef}
+            role="dialog"
+            aria-modal="true"
             className="rounded-3xl p-8 max-w-md w-full relative max-h-[90dvh] overflow-y-auto overscroll-contain border border-white/20 shadow-2xl shadow-black/50"
             style={{
               background:
