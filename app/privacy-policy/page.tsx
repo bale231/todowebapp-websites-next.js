@@ -47,7 +47,7 @@ const sections = [
     title: "4. Condivisione delle Informazioni",
     content: `Non vendiamo, scambiamo o affittiamo le tue informazioni personali a terze parti. Potremmo condividere le tue informazioni solo nelle seguenti circostanze limitate:`,
     items: [
-      "Fornitori di servizi: terze parti che ci assistono nell'operare il Servizio (es. Firebase per autenticazione e storage, provider di hosting), vincolati da accordi di riservatezza.",
+      "Fornitori di servizi: terze parti che ci assistono nell'operare il Servizio (es. Firebase per autenticazione e storage, Google Gemini per l'assistente AI, provider di hosting), vincolati da accordi di riservatezza.",
       "Obblighi legali: quando richiesto dalla legge, da normative o da un valido procedimento legale (es. citazione in giudizio o ordine del tribunale).",
       "Sicurezza: per proteggere i diritti, la proprietà o la sicurezza di Taskly, dei nostri utenti o del pubblico.",
       "Trasferimenti aziendali: in caso di fusione, acquisizione o vendita di asset, le tue informazioni potrebbero essere trasferite come parte di tale transazione.",
@@ -59,13 +59,46 @@ const sections = [
     content: `Taskly utilizza Google Firebase per l'autenticazione degli utenti e l'archiviazione dei file. Firebase potrebbe raccogliere determinati dati tecnici come descritto nell'Informativa sulla Privacy di Google. Ti consigliamo di consultare l'Informativa di Google all'indirizzo https://policies.google.com/privacy. Utilizziamo inoltre EmailJS per elaborare le richieste inviate tramite il modulo di contatto. I messaggi inviati attraverso tale modulo vengono gestiti secondo le pratiche sulla privacy di EmailJS.`,
   },
   {
+    id: "assistente-ai",
+    title: "6. Assistente AI",
+    content: `Taskly include un assistente AI facoltativo, che risponde a domande sull'app e gestisce liste e to-do su tua richiesta. Per funzionare usa Gemini, il servizio di intelligenza artificiale di Google. Se non lo usi, tramite l'assistente non viene inviato nulla a Google.`,
+    subsections: [
+      {
+        title: "6.1 Cosa viene inviato a Google",
+        items: [
+          "Ciò che scrivi o dici all'assistente, insieme agli ultimi messaggi della conversazione.",
+          "Un riepilogo delle tue liste, comprese quelle condivise con te: nomi, categorie, numero di to-do completati e stato (importante, archiviata, condivisa).",
+          "Quando serve per rispondere, il contenuto di una lista: titoli, quantità, unità di misura e stato dei to-do, anche se scritti da chi condivide la lista con te.",
+          "L'assistente non allega il tuo nome utente, la tua email o la tua password.",
+        ],
+      },
+      {
+        title: "6.2 Voce e microfono",
+        items: [
+          "Dettatura nell'app per iPhone: la voce viene trasformata in testo dal riconoscimento vocale di Apple, che può elaborare l'audio sui propri server.",
+          "Conversazione vocale: l'audio del microfono va in tempo reale dal tuo dispositivo direttamente a Google, che lo trascrive e risponde a voce. Google riceve quindi anche i dati tecnici della connessione, come l'indirizzo IP.",
+          "Il microfono richiede il tuo permesso, che puoi revocare in qualsiasi momento dalle impostazioni del dispositivo.",
+        ],
+      },
+      {
+        title: "6.3 Conservazione",
+        items: [
+          "Le conversazioni scritte vengono salvate sul nostro server, nella cronologia del tuo account. Puoi eliminarle una per una e vengono cancellate anche se elimini l'account.",
+          "Le conversazioni vocali non vengono salvate nella cronologia e il nostro server non riceve l'audio.",
+          "Google non usa questi contenuti per migliorare i propri prodotti. Li conserva per un periodo limitato (attualmente 55 giorni) per rilevare abusi e, in caso di segnalazione, può farli esaminare da personale autorizzato.",
+        ],
+      },
+    ],
+    footer: `Le eliminazioni e le modifiche in blocco chiedono sempre la tua conferma. L'assistente può sbagliare: non comunicargli dati sensibili. È riservato a chi ha almeno 18 anni, come previsto dai termini di Google, consultabili all'indirizzo https://ai.google.dev/gemini-api/terms.`,
+  },
+  {
     id: "cookie",
-    title: "6. Cookie e Local Storage",
+    title: "7. Cookie e Local Storage",
     content: `Utilizziamo cookie del browser e meccanismi di local storage esclusivamente per mantenere la tua sessione autenticata e ricordare le tue preferenze (es. tema chiaro/scuro). Non utilizziamo cookie pubblicitari o di tracciamento. Puoi disabilitare i cookie tramite le impostazioni del tuo browser; tuttavia, questa operazione potrebbe influire sulle funzionalità del Servizio.`,
   },
   {
     id: "sicurezza",
-    title: "7. Sicurezza dei Dati",
+    title: "8. Sicurezza dei Dati",
     content: `Adottiamo ragionevoli misure tecniche e organizzative per proteggere le tue informazioni personali da accessi non autorizzati, alterazioni, divulgazioni o distruzioni. Tali misure includono:`,
     items: [
       "Le password sono cifrate tramite algoritmi standard del settore e non vengono mai conservate in chiaro.",
@@ -77,12 +110,12 @@ const sections = [
   },
   {
     id: "conservazione",
-    title: "8. Conservazione dei Dati",
+    title: "9. Conservazione dei Dati",
     content: `Conserviamo i tuoi dati personali per tutto il tempo in cui il tuo account è attivo o necessario per fornire il Servizio. Se richiedi la cancellazione dell'account, elimineremo o anonimizzeremo i tuoi dati entro 30 giorni, salvo ove la conservazione sia richiesta per finalità legali, di conformità o di prevenzione delle frodi.`,
   },
   {
     id: "diritti",
-    title: "9. I Tuoi Diritti",
+    title: "10. I Tuoi Diritti",
     content: `A seconda della tua giurisdizione, potresti disporre dei seguenti diritti in merito ai tuoi dati personali:`,
     items: [
       "Accesso: richiedere una copia dei dati personali che conserviamo su di te.",
@@ -96,17 +129,17 @@ const sections = [
   },
   {
     id: "minori",
-    title: "10. Privacy dei Minori",
+    title: "11. Privacy dei Minori",
     content: `Taskly non è destinato a bambini di età inferiore ai 13 anni. Non raccogliamo consapevolmente informazioni personali da bambini under 13. Se veniamo a sapere che un bambino under 13 ha fornito dati personali, adotteremo misure per eliminare tali informazioni tempestivamente. Se ritieni che un minore di 13 anni abbia inviato dati al Servizio, contattaci immediatamente.`,
   },
   {
     id: "modifiche",
-    title: "11. Modifiche a questa Informativa",
+    title: "12. Modifiche a questa Informativa",
     content: `Potremmo aggiornare questa Informativa sulla Privacy periodicamente. In caso di aggiornamento, revisioneremo la data "Ultimo aggiornamento" in cima a questa pagina. Le modifiche sostanziali saranno comunicate tramite un avviso nel Servizio o via email. Il tuo uso continuato del Servizio dopo eventuali modifiche costituisce accettazione dell'informativa aggiornata.`,
   },
   {
     id: "contatti",
-    title: "12. Contattaci",
+    title: "13. Contattaci",
     content: `Se hai domande, dubbi o richieste riguardanti questa Informativa sulla Privacy o le nostre pratiche sui dati, contattaci tramite la pagina Contatti. Puoi anche aprire un issue sul nostro repository GitHub all'indirizzo https://github.com/bale231.`,
   },
 ];
@@ -132,7 +165,7 @@ export default function PrivacyPolicyPage() {
             <span className="gradient-text">Privacy</span>
           </h1>
           <p className="text-slate-400 text-sm">
-            Ultimo aggiornamento: <span className="text-slate-300">Febbraio 2026</span>
+            Ultimo aggiornamento: <span className="text-slate-300">Dicembre 2026</span>
           </p>
         </div>
 
