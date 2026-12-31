@@ -112,7 +112,9 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
         <Navbar />
-        <main>{children}</main>
+        {/* clip e non hidden: taglia le decorazioni che sporgono (su mobile
+            allargavano la pagina) senza rompere gli elementi sticky. */}
+        <main className="overflow-x-clip">{children}</main>
         <Footer />
       </body>
     </html>
